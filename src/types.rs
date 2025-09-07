@@ -1,7 +1,7 @@
 use super::messages;
 
 #[derive(Debug, thiserror::Error)]
-pub enum ResourceError {
+pub enum CommonError {
     #[error("{}", messages::CACHE_LOCK_ERROR)]
     CacheLock,
 

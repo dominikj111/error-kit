@@ -4,4 +4,4 @@ pub mod messages;
 
 // Re-export the main error type at the crate root for convenience
 mod types;
-pub use types::ResourceError;
+pub use types::CommonError;

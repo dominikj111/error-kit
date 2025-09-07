@@ -40,7 +40,7 @@ Provides explicit helper functions rather than complex macros:
 
 ```rust
 // Clear and debuggable ✨
-ResourceError::io_error("Failed to read config file")
+CommonError::io_error("Failed to read config file")
 
 // Instead of macro magic 🪄❌
 error!("Failed to read config file")
@@ -68,17 +68,17 @@ error-kit = "0.1.0"
 ### Using error-kit 🚀
 
 ```rust
-use error_kit::{ResourceError, messages};
+use error_kit::{CommonError, messages};
 
 // Using helper functions 🔧
-let io_err = ResourceError::io_error("Failed to read config file");
-let filename_err = ResourceError::filename_error("Invalid path format");
+let io_err = CommonError::io_error("Failed to read config file");
+let filename_err = CommonError::filename_error("Invalid path format");
 
 // Using predefined message constants 📝
-let timeout_err = ResourceError::Timeout; // Uses messages::TIMEOUT_EXCEEDED
+let timeout_err = CommonError::Timeout; // Uses messages::TIMEOUT_EXCEEDED
 
 // Simple error handling 🎯
-let result: Result<Data, ResourceError> = some_operation();
+let result: Result<Data, CommonError> = some_operation();
 
 match result {
     Err(e) => eprintln!("Error: {}", e),
@@ -87,8 +87,8 @@ match result {
 
 // Or pattern matching when you need specific handling
 match result {
-    Err(ResourceError::Io(_)) => handle_io_error(),
-    Err(ResourceError::Timeout) => retry_operation(),
+    Err(CommonError::Io(_)) => handle_io_error(),
+    Err(CommonError::Timeout) => retry_operation(),
     Err(e) => eprintln!("Error: {}", e),
     Ok(data) => process_data(data),
 }
@@ -104,7 +104,7 @@ The `error-kit` crate is organized into focused modules:
 
 ```rust
 use error_kit::{
-    ResourceError,          // Main error type 🎯
+    CommonError,          // Main error type 🎯
     messages,               // Message constants 📚
     constructors,           // Helper constructor functions 🚀
 };

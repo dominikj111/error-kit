@@ -5,7 +5,13 @@ edition = "2021"
 authors = ["Dominik Jelinek <dominik.jelinek111@gmail.com>"]
 description = "A comprehensive error handling library for Rust applications"
 repository = "https://github.com/dominikj111/error-kit"
-keywords = ["error", "error-handling", "thiserror"]
+keywords = [
+    "error-handling",
+    "thiserror",
+    "error-patterns",
+    "error-management",
+    "ergonomic",
+]
 license = "BSD-3-Clause"
 categories = ["rust-patterns"]
 

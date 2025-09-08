@@ -38,7 +38,7 @@ All contributions must meet these requirements:
 ### 3. **Testing**
 
 - **All new functionality must have comprehensive test coverage**
-- Include both unit tests and integration tests where applicable
+- Follow the established testing patterns (see Testing Guidelines below)
 - Test edge cases and error conditions
 - Ensure all tests pass before submitting
 
@@ -171,6 +171,62 @@ pub fn example_function(param: Type) -> Result<ReturnType, Error> {
     // Implementation
 }
 ````
+
+## Testing Guidelines
+
+Since error-kit is a simple library focused on ergonomic error handling, our testing strategy prioritizes **essential functionality** over exhaustive coverage. Follow these patterns when adding tests:
+
+### Core Testing Principles
+
+1. **Constructor Verification** - Test that helper functions create the correct error types
+2. **Message Consistency** - Verify error display uses the correct message constants
+3. **Variant Construction** - Ensure all error variants can be instantiated
+
+### What to Test (High Priority)
+
+- **New Error Variants**: Test construction and display message
+- **Helper Functions**: Verify they return the expected error type
+- **Message Constants**: Ensure they're used correctly in error display
+- **Error Conversions**: Test `From` implementations work correctly
+
+### What NOT to Test (Keep Simple)
+
+- **thiserror Implementation Details**: Don't test the derive macro internals
+- **Standard Library Behavior**: Don't test `std::io::Error` functionality
+- **Display Formatting Edge Cases**: Basic message verification is sufficient
+- **Complex Integration Scenarios**: Keep tests focused on the library's scope
+
+### Testing Patterns
+
+```rust
+// Pattern 1: Constructor verification
+#[test]
+fn test_helper_creates_correct_type() {
+    let error = CommonError::new_helper("message");
+    assert!(matches!(error, CommonError::ExpectedVariant(_)));
+}
+
+// Pattern 2: Message consistency
+#[test]
+fn test_error_uses_constant() {
+    let error = CommonError::SomeVariant;
+    assert_eq!(error.to_string(), messages::SOME_CONSTANT);
+}
+
+// Pattern 3: Variant construction
+#[test]
+fn test_all_variants_constructible() {
+    let _variant1 = CommonError::Variant1("param");
+    let _variant2 = CommonError::Variant2;
+    // Ensure compilation succeeds
+}
+```
+
+### File Organization
+
+- `constructors_test.rs` - Test helper functions and error construction
+- `types_test.rs` - Test error variants, display, and message constants
+- Add new files only when a module grows significantly
 
 ## Questions and Support
 

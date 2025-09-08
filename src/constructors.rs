@@ -1,21 +1,20 @@
 use std::io::Error as IoError;
-use std::io::ErrorKind;
 
 use super::types::CommonError;
 
 impl CommonError {
-    /// Helper to create I/O errors with custom messages
+    /// Helper to create I/O errors with custom messages.
     pub fn io_error(message: &str) -> Self {
-        CommonError::Io(IoError::new(ErrorKind::Other, message))
+        CommonError::Io(IoError::other(message))
     }
 
-    /// Helper for filename parsing errors
+    /// Helper for filename parsing errors.
     pub fn filename_error(message: &str) -> Self {
         Self::io_error(message)
     }
 
-    /// Helper for timestamp parsing errors
+    /// Helper for timestamp parsing errors.
     pub fn timestamp_error(message: String) -> Self {
-        CommonError::Io(IoError::new(ErrorKind::Other, message))
+        CommonError::Io(IoError::other(message))
     }
 }

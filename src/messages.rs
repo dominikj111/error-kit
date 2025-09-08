@@ -2,6 +2,8 @@ pub const CACHE_LOCK_ERROR: &str = "Failed to acquire cache lock";
 
 pub const DATA_NOT_FOUND: &str = "Data not found";
 
+pub const UNABLE_TO_FRESH_DATA: &str = "Unable to refresh data";
+
 pub const STALE_INTERNAL_NONE: &str = "No fresh or stale data found";
 
 pub const TIMEOUT_EXCEEDED: &str = "Timeout exceeded";

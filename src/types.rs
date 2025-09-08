@@ -18,11 +18,29 @@ pub enum CommonError {
     UnsupportedFileType(&'static str),
 
     #[error("{}", messages::DATA_NOT_FOUND)]
-    FreshingData,
+    DataNotFound,
+
+    #[error("{}", messages::UNABLE_TO_FRESH_DATA)]
+    UnableToFreshData,
 
     #[error("{}", messages::STALE_INTERNAL_NONE)]
     StaleInternalNone,
 
     #[error("{}", messages::TIMEOUT_EXCEEDED)]
     Timeout,
+
+    #[error("{}", messages::FAILED_TO_GET_FILENAME)]
+    FilenameError,
+
+    #[error("{}", messages::INVALID_FILENAME_ENCODING)]
+    InvalidFilenameEncoding,
+
+    #[error("{}", messages::MISSING_TIMESTAMP_SEPARATOR)]
+    MissingTimestampSeparator,
+
+    #[error("{}", messages::MISSING_FILE_EXTENSION)]
+    MissingFileExtension,
+
+    #[error("{}", messages::FAILED_TO_PARSE_TIMESTAMP)]
+    TimestampParseError,
 }

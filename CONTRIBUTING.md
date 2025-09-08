@@ -140,6 +140,36 @@ cargo doc --open
 - Use helper functions over macros for error construction
 - Keep error messages developer-focused and actionable
 
+### Constructor Function Requirements
+
+When adding new error variants and their constructor functions, follow these strict guidelines:
+
+- **No-argument constructors** for simple error variants that don't require additional context
+- **Arguments only when the error message requires parameters** (e.g., `serialization(detail: &'static str)`)
+- **No cross-calling between constructors** - each constructor should directly create its specific variant
+- **One constructor per error variant** - avoid multiple paths to the same error type
+- **Reduce verbosity** - constructors should make error creation simpler, not more complex
+
+```rust
+// ✅ Good: No-arg constructor for simple errors
+pub fn timeout() -> Self {
+    CommonError::Timeout
+}
+
+// ✅ Good: Arguments only when message needs them
+pub fn serialization(detail: &'static str) -> Self {
+    CommonError::Serialization(detail)
+}
+
+// ❌ Bad: Unnecessary arguments for simple errors
+pub fn timeout(message: &str) -> Self { /* ... */ }
+
+// ❌ Bad: Cross-calling between constructors
+pub fn filename_error() -> Self {
+    Self::io_error("filename issue")  // Don't do this
+}
+```
+
 ### Documentation Style
 
 ````rust
@@ -185,7 +215,7 @@ Since error-kit is a simple library focused on ergonomic error handling, our tes
 ### What to Test (High Priority)
 
 - **New Error Variants**: Test construction and display message
-- **Helper Functions**: Verify they return the expected error type
+- **Constructor Functions**: Verify they return the expected error type without cross-calling
 - **Message Constants**: Ensure they're used correctly in error display
 - **Error Conversions**: Test `From` implementations work correctly
 
@@ -201,9 +231,12 @@ Since error-kit is a simple library focused on ergonomic error handling, our tes
 ```rust
 // Pattern 1: Constructor verification
 #[test]
-fn test_helper_creates_correct_type() {
-    let error = CommonError::new_helper("message");
-    assert!(matches!(error, CommonError::ExpectedVariant(_)));
+fn test_constructor_creates_correct_type() {
+    let error = CommonError::timeout();
+    assert!(matches!(error, CommonError::Timeout));
+
+    let error_with_param = CommonError::serialization("JSON");
+    assert!(matches!(error_with_param, CommonError::Serialization(_)));
 }
 
 // Pattern 2: Message consistency

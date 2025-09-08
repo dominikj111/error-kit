@@ -55,7 +55,7 @@ use error_kit::CommonError;
 
 // Using helper functions 🔧
 let io_err = CommonError::io_error("Failed to read config file");
-let filename_err = CommonError::filename_error("Invalid path format");
+let filename_err = CommonError::filename_error();
 
 // Using predefined message constants 📝
 let timeout_err = CommonError::Timeout; // Uses messages::TIMEOUT_EXCEEDED
@@ -72,6 +72,7 @@ match result {
 match result {
     Err(CommonError::Io(_)) => handle_io_error(),
     Err(CommonError::Timeout) => retry_operation(),
+    Err(CommonError::FilenameError) => handle_filename_issue(),
     Err(e) => eprintln!("Error: {}", e),
     Ok(data) => process_data(data),
 }
